@@ -1,0 +1,98 @@
+:root {
+    --bg: #f4f6f8;
+    --panel: #ffffff;
+    --border: #d4dde6;
+    --text: #1c2733;
+    --primary: #0f62fe;
+    --danger: #b42318;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #eaf2ff, #f8fbff);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+form {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+input,
+button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.92;
+}
+
+button.danger {
+    background: var(--danger);
+}
+
+.message {
+    min-height: 20px;
+    font-weight: 600;
+}
+
+pre {
+    background: #0b1320;
+    color: #d7e4ff;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.nodes-grid {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.node-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: #fdfefe;
+}
+
+.node-card.failed {
+    border-color: #ef9a9a;
+    background: #fff2f2;
+}

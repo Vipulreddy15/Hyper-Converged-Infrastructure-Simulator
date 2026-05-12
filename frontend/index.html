@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI Cluster Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>HCI Cluster Simulator</h1>
+
+    <section class="panel">
+        <h2>Add Node</h2>
+        <form id="nodeForm">
+            <input type="text" id="nodeId" placeholder="Node ID (e.g. node-1)" required>
+            <input type="number" id="nodeCpu" placeholder="Total CPU" min="1" required>
+            <input type="number" id="nodeRam" placeholder="Total RAM" min="1" required>
+            <button type="submit">Add Node</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Deploy Workload</h2>
+        <form id="workloadForm">
+            <input type="text" id="workloadId" placeholder="Workload ID (e.g. app-1)" required>
+            <input type="number" id="workloadCpu" placeholder="CPU Required" min="1" required>
+            <input type="number" id="workloadRam" placeholder="RAM Required" min="1" required>
+            <button type="submit">Deploy</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Simulate Node Failure</h2>
+        <form id="failureForm">
+            <input type="text" id="failureNodeId" placeholder="Node ID to fail" required>
+            <button type="submit" class="danger">Fail Node</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Cluster Status</h2>
+        <button id="refreshStatus">Refresh Status</button>
+        <pre id="statusOutput">No data loaded yet.</pre>
+        <div id="nodesGrid" class="nodes-grid"></div>
+    </section>
+
+    <div id="message" class="message"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI Cluster Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header class="hero">
+        <p class="eyebrow">Simple Demo</p>
+        <h1>HCI Cluster Simulator</h1>
+        <p class="subtitle">Run one command, open one page, click around.</p>
+        <div class="actions">
+            <button id="loadDemo">Load Demo Cluster</button>
+            <button id="refreshStatus" class="secondary">Refresh</button>
+        </div>
+    </header>
+
+    <section class="stats" id="summaryCards">
+        <article class="stat-card">
+            <span>Total Nodes</span>
+            <strong id="totalNodes">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Active Nodes</span>
+            <strong id="activeNodes">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>CPU Used</span>
+            <strong id="cpuUsage">0 / 0</strong>
+        </article>
+        <article class="stat-card">
+            <span>RAM Used</span>
+            <strong id="ramUsage">0 / 0</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Add Node</h2>
+        <form id="nodeForm">
+            <input type="text" id="nodeId" placeholder="node-1" value="node-1" required>
+            <input type="number" id="nodeCpu" placeholder="CPU" min="1" value="16" required>
+            <input type="number" id="nodeRam" placeholder="RAM" min="1" value="64" required>
+            <button type="submit">Add Node</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Deploy Workload</h2>
+        <form id="workloadForm">
+            <input type="text" id="workloadId" placeholder="app-1" value="app-1" required>
+            <input type="number" id="workloadCpu" placeholder="CPU Required" min="1" value="2" required>
+            <input type="number" id="workloadRam" placeholder="RAM Required" min="1" value="8" required>
+            <button type="submit">Deploy</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Cluster</h2>
+        <p class="hint">Use the red button on a node card to simulate failure.</p>
+        <pre id="statusOutput">No data loaded yet.</pre>
+        <div id="nodesGrid" class="nodes-grid"></div>
+    </section>
+
+    <div id="message" class="message"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
